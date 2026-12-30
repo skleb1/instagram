@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram – Logga in</title>
+
+<!-- Script-font som liknar Billabong. Byt ut om du har en riktig logotype. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #fafafa;
+    --card: #ffffff;
+    --border: #dbdbdb;
+    --text: #262626;
+    --muted: #8e8e8e;
+    --blue: #0095f6;
+    --blue-dark: #1877f2;
+    --error: #ed4956;
+    --link-fb: #385185;
+    --link-dark: #00376b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#000; --card:#000; --border:#363636; --text:#f5f5f5; --muted:#a8a8a8;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-height:100vh; padding:24px 16px; gap:24px;
+  }
+
+  .ig-wrap { display:flex; align-items:center; gap:32px; max-width:935px; width:100%; }
+
+  /* ---------- Telefon-mockups (finns bara på desktop) ---------- */
+  .ig-phones { position:relative; width:380px; height:585px; flex:0 0 auto; }
+  .ig-phone {
+    position:absolute; width:250px; height:510px; border-radius:34px;
+    border:1px solid var(--border); background:var(--card);
+    padding:6px; box-shadow:0 0 5px rgba(0,0,0,.08);
+  }
+  .ig-phone .screen {
+    width:100%; height:100%; border-radius:29px; overflow:hidden;
+    background:linear-gradient(135deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
+  }
+  .ig-phone.a { left:0; top:0; }
+  .ig-phone.b { left:105px; top:75px; }
+  @media (max-width: 875px) { .ig-phones { display:none; } }
+
+  /* ---------- Inloggningskortet ---------- */
+  .ig-col { width:350px; margin:0 auto; flex:0 0 auto; }
+  .ig-card {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:1px; padding:36px 40px 24px; text-align:center;
+  }
+  .ig-col .ig-card + .ig-card { margin-top:10px; }
+
+  .ig-logo {
+    font-family:"Grand Hotel", "Brush Script MT", cursive;
+    font-size:44px; line-height:1; margin:12px 0 30px; font-weight:400;
+  }
+
+  form { display:block; }
+  .ig-field { position:relative; display:block; margin:0 0 6px; }
+  .ig-field input {
+    width:100%; height:38px; padding:14px 8px 2px;
+    border:1px solid var(--border); border-radius:3px;
+    background:var(--bg); color:var(--text); font-size:12px; outline:none;
+  }
+  .ig-field input:focus { border-color:#a8a8a8; }
+  .ig-field .ph {
+    position:absolute; left:8px; top:50%; transform:translateY(-50%);
+    font-size:12px; color:var(--muted); pointer-events:none;
+    transition:top .1s ease, transform .1s ease, font-size .1s ease;
+  }
+  .ig-field.is-filled .ph { top:4px; transform:none; font-size:10px; }
+
+  .ig-error { display:none; color:var(--error); font-size:12px; margin:10px 0 4px; }
+  .ig-error.is-shown { display:block; }
+  .ig-card.shake { animation:shake .45s ease; }
+  @keyframes shake {
+    0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-6px)}
+    40%,80%{transform:translateX(6px)}
+  }
+
+  .ig-submit {
+    width:100%; height:32px; margin-top:12px;
+    background:var(--blue); color:#fff; border:0; border-radius:8px;
+    font-size:14px; font-weight:600; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .ig-submit:disabled { opacity:.35; cursor:default; }
+  .ig-submit .spin {
+    width:14px; height:14px; border:2px solid rgba(255,255,255,.4);
+    border-top-color:#fff; border-radius:50%; animation:spin .7s linear infinite;
+    display:none;
+  }
+  .ig-submit.loading .spin { display:block; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  .ig-divider {
+    display:flex; align-items:center; gap:18px; margin:18px 0;
+    font-size:10px; font-weight:600; letter-spacing:.6px; color:var(--muted);
+  }
+  .ig-divider::before, .ig-divider::after { content:""; flex:1; height:1px; background:var(--border); }
+
+  .ig-fb {
+    display:inline-flex; align-items:center; gap:8px;
+    color:var(--link-fb); font-size:14px; font-weight:600; text-decoration:none;
+  }
+  .ig-forgot { display:block; margin-top:16px; font-size:12px; color:var(--link-dark); text-decoration:none; }
+
+  .ig-signup { padding:20px 40px; font-size:14px; }
+  .ig-signup a { color:var(--blue); font-weight:600; text-decoration:none; }
+
+  .ig-apps { margin-top:18px; text-align:center; }
+  .ig-apps p { font-size:14px; margin:0 0 14px; }
+  .ig-apps .badges { display:flex; gap:8px; justify-content:center; }
+  .ig-apps img { height:40px; }
+
+  footer { font-size:12px; color:var(--muted); text-align:center; }
+  footer nav { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+  footer a { color:var(--muted); text-decoration:none; }
+</style>
+</head>
+<body>
+
+<main class="ig-wrap">
+
+  <div class="ig-phones" aria-hidden="true">
+    <div class="ig-phone a"><div class="screen"></div></div>
+    <div class="ig-phone b"><div class="screen"></div></div>
+  </div>
+
+  <div class="ig-col">
+
+    <div class="ig-card" id="loginCard">
+      <h1 class="ig-logo">Instagram</h1>
+
+      <form id="loginForm" novalidate>
+        <label class="ig-field" id="fUser">
+          <span class="ph">Telefonnummer, användarnamn eller e-post</span>
+          <input id="user" name="user" autocomplete="username" inputmode="email">
+        </label>
+
+        <label class="ig-field" id="fPass">
+          <span class="ph">Lösenord</span>
+          <input id="pass" name="pass" type="password" autocomplete="current-password">
+        </label>
+
+        <p class="ig-error" id="error" role="alert"></p>
+
+        <button class="ig-submit" id="submit" type="submit" disabled>
+          <span>Logga in</span><span class="spin"></span>
+        </button>
+      </form>
+
+      <div class="ig-divider">ELLER</div>
+
+      <a class="ig-fb" href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#1877f2" aria-hidden="true">
+          <path d="M22 12a10 10 0 1 0-11.5 9.9v-7H8v-3h2.5V9.5c0-2.5 1.5-3.9 3.7-3.9 1 0 2 .2 2 .2v2.7h-1.2c-1.2 0-1.5.7-1.5 1.5V12H16l-.4 3h-2.1v7A10 10 0 0 0 22 12Z"/>
+        </svg>
+        Logga in med Facebook
+      </a>
+
+      <a class="ig-forgot" href="#">Glömt ditt lösenord?</a>
+    </div>
+
+    <div class="ig-card ig-signup">
+      Logga in med ditt konto <a href="#">Signa upp</a>
+    </div>
+
+    <div class="ig-apps">
+      <p>Få appen.</p>
+      <div class="badges">
+        <!-- Byt ut mot riktiga App Store / Google Play-badges -->
+        <img src="https://static.cdninstagram.com/rsrc.php/v3/yz/r/E9uXPIwt8dT.png" alt="Ladda ner på App Store"
+             onerror="this.style.display='none'">
+        <img src="https://static.cdninstagram.com/rsrc.php/v3/yf/r/LHIeLeWyGMV.png" alt="Ladda ner på Google Play"
+             onerror="this.style.display='none'">
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <nav>
+    <a href="#">Om</a><a href="#">Hjälp</a><a href="#">Press</a><a href="#">API</a>
+    <a href="#">Jobb</a><a href="#">Integritet</a><a href="#">Villkor</a><a href="#">Platser</a>
+    <a href="#">Språk</a>
+  </nav>
+  <p>© 2025 Instagram från Meta</p>
+</footer>
+
+<script>
+  const form  = document.getElementById('loginForm');
+  const user  = document.getElementById('user');
+  const pass  = document.getElementById('pass');
+  const card  = document.getElementById('loginCard');
+  const err   = document.getElementById('error');
+  const btn   = document.getElementById('submit');
+
+  // Svävande etiketter + aktivera knappen
+  [user, pass].forEach(el => {
+    const sync = () => el.closest('.ig-field').classList.toggle('is-filled', el.value.length > 0);
+    el.addEventListener('input', sync);
+    el.addEventListener('focus', sync);
+    sync();
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    err.classList.remove('is-shown');
+
+    if (user.value.length < 3) return showError('Användarnamnet måste vara minst 3 tecken.');
+    if (pass.value.length < 6) return showError('Lösenordet måste vara minst 6 tecken.');
+
+    // Fake-request – byt ut mot fetch('/login', ...)
+    btn.classList.add('loading');
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.classList.remove('loading');
+      btn.disabled = false;
+      showError('Fel användarnamn eller lösenord.');   // eller: window.location = '/feed'
+    }, 1400);
+  });
+
+  function showError(msg) {
+    err.textContent = msg;
+    err.classList.add('is-shown');
+    card.classList.remove('shake');
+    void card.offsetWidth;        // restarta animation
+    card.classList.add('shake');
+  }
+</script>
+
+</body>
+</html>
