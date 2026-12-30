@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram &middot; Logga in</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#fff;color:#262626;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:#0095f6;text-decoration:none}
+  a:hover{color:#1877f2}
+  button{font:inherit;cursor:pointer}
+
+  .wrap{max-width:975px;margin:0 auto;padding:32px 20px 0;display:flex;gap:32px;align-items:center;min-height:calc(100vh - 77px)}
+  .right{flex:1;display:flex;flex-direction:column;align-items:center}
+  .col{width:350px}
+
+  /* ---------- Telefonmockup ---------- */
+  .stage{position:relative;width:380px;height:585px;flex:none}
+  .phone{position:absolute;width:250px;height:510px;border-radius:36px;background:#262626;
+         border:1px solid #c7c7c7;box-shadow:0 1px 2px rgba(0,0,0,.09)}
+  .phone .screen{position:absolute;inset:8px;border-radius:29px;background:#fff;overflow:hidden}
+  .phone.back{left:0;top:60px;transform:rotate(-6deg)}
+  .phone.back .screen{background:linear-gradient(160deg,#fdf497,#fd5949,#d6249f,#285AEB)}
+  .phone.front{left:95px;top:20px}
+  .phone.front .screen{display:grid;place-items:center}
+  .phone.front .screen::after{content:"";width:70px;height:70px;border-radius:50%;
+    background:conic-gradient(from 210deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888,#f09433)}
+  @media (max-width:875px){.stage{display:none}}
+
+  /* ---------- Inloggningskortet ---------- */
+  .card{border:1px solid #dbdbdb;background:#fff;padding:36px 40px 24px;text-align:center}
+  .logo{font:italic 42px/1 "Brush Script MT","Segoe Script",cursive;font-weight:400;
+        letter-spacing:.5px;margin-bottom:28px}
+  .field{position:relative;margin-bottom:6px}
+  .field input{width:100%;height:38px;padding:0 9px;font-size:12px;background:#fafafa;
+    border:1px solid #dbdbdb;border-radius:3px;outline:none;transition:border-color .15s}
+  .field input:focus{border-color:#a8a8a8}
+  .field label{position:absolute;left:9px;top:11px;font-size:12px;color:#8e8e8e;
+    pointer-events:none;transition:.12s ease}
+  .field.filled label{top:3px;font-size:10px}
+  .field.filled input{padding:12px 9px 3px}
+  .peek{position:absolute;right:8px;top:7px;background:none;border:0;font-size:12px;font-weight:600;color:#262626}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .field.shake{animation:shake .3s ease 2}
+  .field.shake input{border-color:#ed4956}
+
+  .cta{width:100%;height:32px;margin:10px 0 0;border:0;border-radius:8px;
+    background:#0095f6;color:#fff;font-weight:600;font-size:14px;display:flex;
+    align-items:center;justify-content:center;gap:8px}
+  .cta:disabled{opacity:.5;cursor:default}
+  .spin{width:13px;height:13px;border:2px solid rgba(255,255,255,.45);
+    border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(1turn)}}
+
+  .divider{display:flex;align-items:center;gap:16px;margin:18px 0;
+    font-size:11px;font-weight:600;color:#8e8e8e}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:#dbdbdb}
+  .fb{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto;
+    background:none;border:0;font-weight:600;color:#385185;font-size:14px}
+  .fb .ico{width:16px;height:16px;border-radius:50%;background:#385185;color:#fff;
+    font:700 11px/16px serif}
+  .forgot{display:block;margin-top:16px;font-size:12px;color:#262626}
+
+  /* ---------- "Inloggad"-läget ---------- */
+  .done{display:none;padding:24px 0 8px}
+  .done .big{display:flex;justify-content:center;margin-bottom:16px}
+  .done .big i{width:82px;height:82px;border-radius:50%;display:flex;align-items:center;
+    justify-content:center;font-style:normal;font-size:34px;color:#fff;
+    background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+  .done .msg{font-size:14px;margin-bottom:18px}
+  .out{height:30px;padding:0 16px;border:0;border-radius:8px;background:#0095f6;
+    color:#fff;font-weight:600;font-size:13px}
+
+  /* ---------- Registrering ---------- */
+  .signup{border:1px solid #dbdbdb;padding:18px;margin-top:10px;text-align:center;font-size:14px}
+  .signup a{font-weight:600}
+
+  /* ---------- App-badges ---------- */
+  .app{margin-top:18px;text-align:center}
+  .app p{font-size:14px;margin-bottom:14px}
+  .badges{display:flex;justify-content:center;gap:8px}
+  .badge{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:6px;
+    background:#262626;color:#fff;font-size:11px;line-height:1.2;text-align:left}
+  .badge b{width:16px;height:16px;display:flex;align-items:center;justify-content:center;
+    font-size:12px}
+
+  /* ---------- Sidfot ---------- */
+  footer{max-width:975px;margin:0 auto;padding:0 20px 52px;text-align:center}
+  .flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;
+    font-size:12px;color:#8e8e8e}
+  .flinks a{color:#8e8e8e;font-weight:600}
+  .fbot{display:flex;justify-content:center;gap:18px;margin-top:16px;font-size:12px;color:#8e8e8e}
+  .lang{border:1px solid #dbdbdb;border-radius:3px;background:#fff;padding:3px 6px;
+    font-size:12px;color:#262626}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="stage" aria-hidden="true">
+    <div class="phone back"><span class="screen"></span></div>
+    <div class="phone front"><span class="screen"></span></div>
+  </div>
+
+  <div class="right">
+    <div class="col">
+      <div class="card">
+        <h1 class="logo">Instagram</h1>
+
+        <!-- Formuläret -->
+        <div id="formBox">
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <input id="user" type="text" autocomplete="username" autocapitalize="none">
+              <label for="user">Användarnamn, e-post eller telefonnummer</label>
+            </div>
+            <div class="field">
+              <input id="pass" type="password" autocomplete="current-password">
+              <label for="pass">Lösenord</label>
+              <button class="peek" type="button" id="peekBtn" aria-label="Visa lösenord">Visa</button>
+            </div>
+            <button class="cta" type="submit" id="loginBtn">Logga in</button>
+          </form>
+
+          <div class="divider"><span>ELLER</span></div>
+
+          <button class="fb" type="button"><span class="ico">f</span>Logga in med Facebook</button>
+          <a class="forgot" href="#">Har du glömt lösenordet?</a>
+        </div>
+
+        <!-- Inloggat tillstånd -->
+        <div class="done" id="doneBox">
+          <div class="big"><i id="avatar">?</i></div>
+          <p class="msg">Inloggad som <b id="who">&ndash;</b></p>
+          <button class="out" id="outBtn">Logga ut</button>
+        </div>
+      </div>
+
+      <div class="signup">Har du inget konto? <a href="#">Registrera dig</a></div>
+
+      <div class="app">
+        <p>Hämta appen.</p>
+        <div class="badges">
+          <a class="badge" href="#"><b></b>App Store</a>
+          <a class="badge" href="#"><b>&#9654;</b>Google Play</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <nav class="flinks">
+    <a href="#">Om</a><a href="#">Hjälp</a><a href="#">Press</a><a href="#">API</a>
+    <a href="#">Jobb</a><a href="#">Integration</a><a href="#">Platser</a>
+    <a href="#">Topp hashtags</a><a href="#">Språk</a><a href="#">Säkerhet &amp; integritet</a>
+  </nav>
+  <div class="fbot">
+    <select class="lang" id="lang">
+      <option>Svenska</option><option>English</option><option>Español</option>
+      <option>Deutsch</option><option>Français</option>
+    </select>
+    <span>&copy; 2025 Instagram från Meta</span>
+  </div>
+</footer>
+
+<script>
+  const user    = document.getElementById('user');
+  const pass    = document.getElementById('pass');
+  const form    = document.getElementById('loginForm');
+  const btn     = document.getElementById('loginBtn');
+  const peekBtn = document.getElementById('peekBtn');
+  const formBox = document.getElementById('formBox');
+  const doneBox = document.getElementById('doneBox');
+  const who     = document.getElementById('who');
+  const avatar  = document.getElementById('avatar');
+  const outBtn  = document.getElementById('outBtn');
+
+  /* 1. Svävarande etiketter */
+  const sync = inp => inp.closest('.field').classList.toggle('filled', inp.value.trim() !== '');
+  [user, pass].forEach(i => i.addEventListener('input', () => sync(i)));
+
+  /* 2. Visa/dölj lösenord */
+  peekBtn.addEventListener('click', () => {
+    const show = pass.type === 'password';
+    pass.type = show ? 'text' : 'password';
+    peekBtn.textContent = show ? 'Dölj' : 'Visa';
+    pass.focus();
+  });
+
+  /* 3. Feldrag vid tomma fält */
+  const flag = inp => {
+    const f = inp.closest('.field');
+    f.classList.remove('shake');
+    void f.offsetWidth;          // tvinga fram omlayout så animationen kör igen
+    f.classList.add('shake');
+  };
+
+  /* 4. Inloggning (fejkad) */
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!user.value.trim()) return flag(user), user.focus();
+    if (!pass.value.trim()) return flag(pass), pass.focus();
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin"></span> Loggar in&hellip;';
+
+    setTimeout(() => {
+      const name = user.value.trim().split(/[@.]/)[0];
+      who.textContent    = name;
+      avatar.textContent = name[0].toUpperCase();
+      formBox.style.display = 'none';
+      doneBox.style.display = 'block';
+      btn.disabled = false;
+      btn.innerHTML  = 'Logga in';
+    }, 1100);
+  });
+
+  /* 5. Logga ut &återställ */
+  outBtn.addEventListener('click', () => {
+    doneBox.style.display = 'none';
+    formBox.style.display = 'block';
+    [user, pass].forEach(i => { i.value = ''; sync(i); });
+    pass.type = 'password';
+    peekBtn.textContent = 'Visa';
+    user.focus();
+  });
+</script>
+</body>
+</html>
