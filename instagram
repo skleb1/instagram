@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logga in &bull; Instagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:#fff;color:#262626;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:14px;-webkit-font-smoothing:antialiased;
+  }
+  a{color:#00376b;text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .wrap{max-width:975px;margin:0 auto;padding:0 20px}
+
+  .main{
+    display:flex;justify-content:center;align-items:center;gap:32px;
+    min-height:640px;padding:32px 0;
+  }
+  .right{width:350px}
+
+  /* ---------- Telefon-mockup ---------- */
+  .stage{position:relative;width:380px;height:480px}
+  .phone{
+    position:absolute;width:200px;height:400px;top:30px;
+    border-radius:34px;background:#fff;border:7px solid #1e1e1e;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.25);overflow:hidden;
+  }
+  .phone.back{left:0;top:60px;transform:scale(.94);opacity:.98}
+  .phone.front{left:95px;z-index:2}
+  .screen{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+  .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:70px;height:16px;background:#1e1e1e;border-radius:0 0 12px 12px;z-index:3}
+
+  .appbar{height:44px;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 12px 0;font-weight:700;font-size:15px;flex-shrink:0}
+  .appbar span{font-family:"Grand Hotel",cursive;font-size:20px;font-weight:400}
+  .dots{letter-spacing:2px;color:#262626;font-size:12px}
+
+  .stories{display:flex;gap:9px;padding:6px 10px 10px;flex-shrink:0}
+  .ring{width:44px;height:44px;border-radius:50%;padding:2px;
+    background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);flex-shrink:0}
+  .ring i{display:block;width:100%;height:100%;border-radius:50%;background:#fff;border:2px solid #fff}
+  .ring i::before{content:"";display:block;width:100%;height:100%;border-radius:50%;
+    background:linear-gradient(135deg,#dfe3e8,#b9c1cc)}
+  .ring:nth-child(1) i::before{background:linear-gradient(135deg,#8ec5fc,#e0c3fc)}
+  .ring:nth-child(2) i::before{background:linear-gradient(135deg,#f6d365,#fda085)}
+  .ring:nth-child(3) i::before{background:linear-gradient(135deg,#a1c4fd,#c2e9fb)}
+  .ring:nth-child(4) i::before{background:linear-gradient(135deg,#84fab0,#8fd3f4)}
+  .ring:nth-child(5) i::before{background:linear-gradient(135deg,#fbc2eb,#a6c1ee)}
+
+  .post{border-top:1px solid #efefef;flex:1;display:flex;flex-direction:column;gap:8px;padding-top:8px}
+  .phead{display:flex;align-items:center;gap:8px;padding:0 10px}
+  .av{width:26px;height:26px;border-radius:50%;
+    background:linear-gradient(135deg,#ff8177,#b12a5c)}
+  .pname{height:6px;width:70px;border-radius:3px;background:#efefef}
+  .pmore{margin-left:auto;color:#262626;font-size:11px;letter-spacing:1px}
+  .pimg{height:180px;
+    background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+  .pact{display:flex;gap:11px;padding:0 10px;color:#262626;font-size:14px}
+  .pact .sp{margin-left:auto}
+  .lines{padding:0 10px;display:flex;flex-direction:column;gap:5px}
+  .lines b{display:block;height:5px;border-radius:3px;background:#efefef}
+
+  /* ---------- Inloggningskort ---------- */
+  .card{border:1px solid #dbdbdb;background:#fff;padding:36px 40px 24px;margin-bottom:10px}
+  .logo{text-align:center;font-family:"Grand Hotel",cursive;font-size:44px;
+    line-height:1;margin:4px 0 28px;letter-spacing:1px}
+  .logo.small{font-size:32px;margin-bottom:26px}
+
+  .field{
+    position:relative;border:1px solid #dbdbdb;background:#fafafa;
+    border-radius:3px;height:38px;margin-bottom:6px;padding:0 8px;
+    display:flex;align-items:center;transition:border-color .15s;
+  }
+  .field input{
+    width:100%;border:0;outline:0;background:transparent;
+    font-size:12px;color:#262626;padding:0 0 2px;
+  }
+  .lbl{
+    position:absolute;left:8px;top:50%;transform:translateY(-50%);
+    font-size:12px;color:#8e8e8e;pointer-events:none;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    max-width:calc(100% - 16px);transition:.12s ease;
+  }
+  .field.filled .lbl{top:3px;transform:none;font-size:10px}
+  .field.filled input{padding-top:14px}
+  .field:focus-within{border-color:#c7c7c7}
+
+  .btn{
+    width:100%;height:32px;margin-top:10px;border:0;border-radius:8px;
+    background:#0095f6;color:#fff;font-size:14px;font-weight:600;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .btn:hover{background:#1877f2}
+  .btn:disabled{opacity:.5;cursor:default}
+  .spin{width:14px;height:14px;border:2px solid rgba(255,255,255,.4);
+    border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .or{display:flex;align-items:center;gap:18px;margin:18px 0;
+    font-size:11px;font-weight:600;color:#8e8e8e;letter-spacing:.5px}
+  .or::before,.or::after{content:"";flex:1;height:1px;background:#dbdbdb}
+
+  .fb{display:flex;justify-content:center;align-items:center;gap:8px;
+    font-size:13px;font-weight:600;color:#385185;cursor:pointer;margin-bottom:16px}
+  .fb svg{width:16px;height:16px;fill:#385185}
+  .forgot{text-align:center;font-size:12px;display:block}
+
+  .app{border:1px solid #dbdbdb;padding:22px 40px;text-align:center}
+  .app p{font-size:14px;margin:0 0 16px}
+  .badges{display:flex;gap:8px;justify-content:center}
+  .badge{border:1px solid #dbdbdb;border-radius:6px;padding:7px 12px;font-size:12px;
+    color:#262626;background:#fff;cursor:pointer;display:flex;align-items:center;gap:6px}
+  .badge:hover{background:#fafafa;text-decoration:none}
+  .badge b{font-size:13px}
+
+  /* ---------- Sidfot ---------- */
+  footer{padding:24px 0 52px;font-size:12px;color:#8e8e8e}
+  .flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;
+    margin-bottom:18px;text-transform:uppercase;font-size:11px;font-weight:600;
+    letter-spacing:.3px;color:#8e8e8e}
+  .flinks a{color:#8e8e8e}
+  .fbot{display:flex;justify-content:center;align-items:center;gap:16px}
+  .lang{border:1px solid transparent;background:transparent;color:#8e8e8e;
+    font-size:12px;cursor:pointer;appearance:none;padding-right:12px}
+  .lang:hover{text-decoration:underline}
+
+  /* ---------- "Inloggad" ---------- */
+  .done{text-align:center;padding:8px 0}
+  .done .big{width:74px;height:74px;border-radius:50%;margin:0 auto 18px;padding:3px;
+    background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+  .done .big i{display:block;width:100%;height:100%;border-radius:50%;
+    background:linear-gradient(135deg,#8ec5fc,#e0c3fc);border:3px solid #fff;
+    display:flex;align-items:center;justify-content:center;font-size:30px}
+  .done h2{font-size:18px;margin:0 0 6px}
+  .done .u{font-weight:600}
+  .done p{color:#8e8e8e;font-size:13px;line-height:1.5;margin:0 0 22px}
+  .out{border:1px solid #dbdbdb;background:#fafafa;border-radius:8px;padding:9px;
+    font-size:14px;font-weight:600;color:#0095f6;cursor:pointer;width:100%}
+
+  @media (max-width:875px){
+    .stage{display:none}
+    .card,.app{border:0}
+    .card{padding:24px 0}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <main class="main">
+
+    <!-- Telefonerna till vänster -->
+    <div class="stage" aria-hidden="true">
+      <div class="phone back">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="appbar"><span>Instagram</span><div class="dots">•••</div></div>
+          <div class="post" style="padding:0">
+            <div class="pimg" style="height:100%;background:linear-gradient(160deg,#0f2027,#2c5364)"></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone front">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="appbar"><span>Instagram</span><div class="dots">•••</div></div>
+          <div class="stories">
+            <div class="ring"><i></i></div><div class="ring"><i></i></div>
+            <div class="ring"><i></i></div><div class="ring"><i></i></div>
+            <div class="ring"><i></i></div>
+          </div>
+          <div class="post">
+            <div class="phead">
+              <div class="av"></div><div class="pname"></div><div class="pmore">•••</div>
+            </div>
+            <div class="pimg"></div>
+            <div class="pact">
+              <span>&#9825;</span><span>&#128172;</span><span>&#10148;</span>
+              <span class="sp">&#9851;</span>
+            </div>
+            <div class="lines"><b style="width:80%"></b><b style="width:55%"></b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formulären till höger -->
+    <div class="right">
+      <div class="card">
+        <div id="formBox">
+          <div class="logo">Instagram</div>
+
+          <div class="field">
+            <label class="lbl" for="user">Telefonnummer, e-postadress eller användarnamn</label>
+            <input id="user" type="text" autocomplete="off" autocapitalize="none">
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="pass">Lösenord</label>
+            <input id="pass" type="password" autocomplete="off">
+          </div>
+
+          <button class="btn" id="loginBtn" type="button">Logga in</button>
+
+          <div class="or">ELLER</div>
+
+          <div class="fb">
+            <svg viewBox="0 0 16 16"><path d="M15.5 8A7.5 7.5 0 1 0 7 15.45V10.2H5.1V8H7V6.3c0-1.9 1.13-2.95 2.85-2.95.82 0 1.68.15 1.68.15V5.4H10.6c-.93 0-1.22.58-1.22 1.17V8h2.3l-.37 2.2H9.38v5.25A7.5 7.5 0 0 0 15.5 8z"/></svg>
+            Logga in med Facebook
+          </div>
+
+          <a class="forgot" href="#">Glömt lösenordet?</a>
+        </div>
+
+        <div id="doneBox" style="display:none">
+          <div class="done">
+            <div class="big"><i>&#128075;</i></div>
+            <h2>Välkommen tillbaka!</h2>
+            <p>Inloggad som <span class="u" id="who"></span>.<br>
+               (Men det här är ju inte riktigt Instagram &mdash; det är din kopia.)</p>
+            <button class="out" id="out
